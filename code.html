@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vizianagaram Jobs Hub</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+<!-- Header -->
+<header class="bg-blue-700 text-white py-4 shadow-md">
+  <div class="container mx-auto flex justify-between items-center px-4">
+    <h1 class="text-2xl font-bold">Vizianagaram Jobs Hub</h1>
+    <nav class="space-x-4 flex items-center">
+      <a href="#home" class="hover:text-yellow-300">Home</a>
+      <a href="#jobs" class="hover:text-yellow-300">Jobs</a>
+      <a href="#post" class="hover:text-yellow-300">Post a Job</a>
+      <button id="loginBtn" class="ml-3 bg-yellow-400 text-blue-900 px-3 py-1 rounded hover:bg-yellow-500">Login / Register</button>
+      <button id="logoutBtn" class="hidden ml-3 bg-red-500 text-white px-3 py-1 rounded hover:bg-red-600">Logout</button>
+    </nav>
+  </div>
+</header>
+
+<!-- Home Section -->
+<section id="home" class="text-center py-16 bg-blue-100">
+  <h2 class="text-4xl font-bold mb-4">Find Local Jobs in Vizianagaram</h2>
+  <p class="text-lg mb-6">A community-driven portal connecting job seekers and employers across Vizianagaram district.</p>
+  <a href="#jobs" class="bg-blue-700 text-white px-6 py-3 rounded-lg hover:bg-blue-800">Find a Job</a>
+  <a href="#post" class="ml-4 bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700">Post a Job</a>
+</section>
+
+<!-- Jobs Section -->
+<section id="jobs" class="py-12 container mx-auto px-4">
+  <h3 class="text-3xl font-bold mb-6 text-center">Available Jobs</h3>
+
+  <div class="flex flex-col md:flex-row justify-center items-center gap-4 mb-8">
+    <select id="jobFilter" class="border rounded p-2 w-60">
+      <option value="all">All Job Types</option>
+      <option value="shop">Shop</option>
+      <option value="restaurant">Restaurant</option>
+      <option value="startup">Startup</option>
+      <option value="delivery">Delivery</option>
+      <option value="healthcare">Healthcare</option>
+      <option value="construction">Construction</option>
+      <option value="daily">Daily Wage</option>
+      <option value="company">Company</option>
+    </select>
+    <input id="searchInput" type="text" placeholder="Search by title or location..." class="border rounded p-2 w-72" />
+  </div>
+
+  <div id="jobList" class="grid md:grid-cols-3 gap-6">
+
+    <!-- 25+ Job Cards -->
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="shop">
+      <h4 class="text-xl font-semibold mb-2">Shop Assistant - Dmart</h4>
+      <p>📍 Vizianagaram Town</p>
+      <p>💰 ₹12,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="shop">
+      <h4 class="text-xl font-semibold mb-2">Cashier - Dmart</h4>
+      <p>📍 Bobbili</p>
+      <p>💰 ₹11,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="restaurant daily">
+      <h4 class="text-xl font-semibold mb-2">Cook - Annapurna Restaurant</h4>
+      <p>📍 Nellimarla</p>
+      <p>💰 ₹500/day</p>
+      <p>🕒 Daily Wage</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="restaurant">
+      <h4 class="text-xl font-semibold mb-2">Waiter - Hotel Sunshine</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹10,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <!-- Construction Jobs -->
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="construction daily">
+      <h4 class="text-xl font-semibold mb-2">Construction Labour - XYZ Constructions</h4>
+      <p>📍 Bobbili</p>
+      <p>💰 ₹600/day</p>
+      <p>🕒 Daily Wage</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="construction">
+      <h4 class="text-xl font-semibold mb-2">Site Supervisor - ABC Builders</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹18,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <!-- Healthcare Jobs -->
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="healthcare">
+      <h4 class="text-xl font-semibold mb-2">Nurse Assistant - City Hospital</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹14,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="healthcare">
+      <h4 class="text-xl font-semibold mb-2">Lab Technician - LifeCare Labs</h4>
+      <p>📍 Gajapathinagaram</p>
+      <p>💰 ₹13,500/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <!-- Delivery Jobs -->
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="delivery">
+      <h4 class="text-xl font-semibold mb-2">Delivery Partner - Swiggy</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹20,000/month</p>
+      <p>🕒 Flexible</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="delivery">
+      <h4 class="text-xl font-semibold mb-2">Delivery Boy - Zomato</h4>
+      <p>📍 Nellimarla</p>
+      <p>💰 ₹18,000/month</p>
+      <p>🕒 Flexible</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <!-- Startups / Companies -->
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="startup">
+      <h4 class="text-xl font-semibold mb-2">Sales Executive - Local Startup</h4>
+      <p>📍 Gajapathinagaram</p>
+      <p>💰 ₹15,000/month</p>
+      <p>🕒 Contract</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="company">
+      <h4 class="text-xl font-semibold mb-2">Data Entry Operator - Infosys</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹14,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="company">
+      <h4 class="text-xl font-semibold mb-2">Software Trainee - TechCorp</h4>
+      <p>📍 Bobbili</p>
+      <p>💰 ₹16,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <!-- More Jobs for variety -->
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="restaurant daily">
+      <h4 class="text-xl font-semibold mb-2">Helper - Café Delight</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹450/day</p>
+      <p>🕒 Daily Wage</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="restaurant">
+      <h4 class="text-xl font-semibold mb-2">Manager - Hotel Paradise</h4>
+      <p>📍 Gajapathinagaram</p>
+      <p>💰 ₹18,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="shop">
+      <h4 class="text-xl font-semibold mb-2">Inventory Clerk - Dmart</h4>
+      <p>📍 Nellimarla</p>
+      <p>💰 ₹11,500/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="construction">
+      <h4 class="text-xl font-semibold mb-2">Electrician - BuildWell Constructions</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹16,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="healthcare">
+      <h4 class="text-xl font-semibold mb-2">Pharmacist - City Chemists</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹14,500/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="company">
+      <h4 class="text-xl font-semibold mb-2">HR Executive - Global Tech</h4>
+      <p>📍 Gajapathinagaram</p>
+      <p>💰 ₹15,000/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="startup">
+      <h4 class="text-xl font-semibold mb-2">Marketing Associate - Local Startup</h4>
+      <p>📍 Nellimarla</p>
+      <p>💰 ₹13,000/month</p>
+      <p>🕒 Contract</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="delivery">
+      <h4 class="text-xl font-semibold mb-2">Courier Executive - DHL</h4>
+      <p>📍 Vizianagaram</p>
+      <p>💰 ₹19,000/month</p>
+      <p>🕒 Flexible</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+    <div class="job-card bg-white p-6 rounded-xl shadow-md" data-category="company">
+      <h4 class="text-xl font-semibold mb-2">Receptionist - Finance Corp</h4>
+      <p>📍 Bobbili</p>
+      <p>💰 ₹12,500/month</p>
+      <p>🕒 Full-time</p>
+      <button class="mt-3 bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 applyBtn">Apply Now</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- Post Job Section -->
+<section id="post" class="bg-gray-100 py-12">
+  <div class="container mx-auto px-4">
+    <h3 class="text-3xl font-bold mb-6 text-center">Post a Job</h3>
+    <form id="jobForm" class="max-w-lg mx-auto bg-white p-6 rounded-xl shadow-md hidden">
+      <label class="block mb-2 font-semibold">Business / Shop Name</label>
+      <input type="text" class="w-full border rounded p-2 mb-4" placeholder="e.g., Dmart" required>
+
+      <label class="block mb-2 font-semibold">Job Title</label>
+      <input type="text" class="w-full border rounded p-2 mb-4" placeholder="e.g., Cashier" required>
+
+      <label class="block mb-2 font-semibold">Salary / Payment</label>
+      <input type="text" class="w-full border rounded p-2 mb-4" placeholder="e.g., ₹12,000/month or ₹500/day" required>
+
+      <label class="block mb-2 font-semibold">Location</label>
+      <input type="text" class="w-full border rounded p-2 mb-4" placeholder="e.g., Vizianagaram" required>
+
+      <label class="block mb-2 font-semibold">Contact Number</label>
+      <input type="tel" class="w-full border rounded p-2 mb-4" placeholder="e.g., 9876543210" required>
+
+      <label class="block mb-2 font-semibold">Job Description</label>
+      <textarea class="w-full border rounded p-2 mb-4" rows="3" placeholder="Short description..."></textarea>
+
+      <button type="submit" class="bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 w-full">Submit Job</button>
+    </form>
+    <p id="loginNotice" class="text-red-600 text-center mb-4">Please login as an Employer to post a job.</p>
+  </div>
+</section>
+
+<!-- Apply Modal -->
+<div id="applyModal" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50">
+  <div class="bg-white p-6 rounded-xl shadow-lg w-96 relative">
+    <h3 class="text-2xl font-bold mb-4">Apply for Job</h3>
+    <form id="applyForm">
+      <label class="block mb-2">Full Name</label>
+      <input type="text" id="applicantName" class="w-full border rounded p-2 mb-3" required>
+      <label class="block mb-2">Email</label>
+      <input type="email" id="applicantEmail" class="w-full border rounded p-2 mb-3" required>
+      <label class="block mb-2">Phone</label>
+      <input type="tel" id="applicantPhone" class="w-full border rounded p-2 mb-3" required>
+      <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Submit Application</button>
+    </form>
+    <button onclick="closeApplyModal()" class="absolute top-2 right-2 text-red-600 font-bold">X</button>
+  </div>
+</div>
+
+<!-- Login / Register Modal -->
+<div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden justify-center items-center z-50">
+  <div class="bg-white p-6 rounded-xl shadow-lg w-96 relative">
+    <h3 class="text-2xl font-bold mb-4">Login / Register</h3>
+    <div id="loginSection">
+      <form id="loginForm">
+        <label class="block mb-2">Email</label>
+        <input type="email" id="loginEmail" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Password</label>
+        <input type="password" id="loginPassword" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Role</label>
+        <select id="loginRole" class="w-full border rounded p-2 mb-3">
+          <option value="jobseeker">Jobseeker</option>
+          <option value="employer">Employer</option>
+        </select>
+        <button type="submit" class="bg-blue-700 text-white px-4 py-2 rounded hover:bg-blue-800 w-full">Login</button>
+      </form>
+      <p class="text-center mt-3">New user? <span class="text-blue-700 cursor-pointer" onclick="showRegister()">Register here</span></p>
+    </div>
+
+    <div id="registerSection" class="hidden">
+      <form id="registerForm">
+        <label class="block mb-2">Name</label>
+        <input type="text" id="regName" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Email</label>
+        <input type="email" id="regEmail" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Password</label>
+        <input type="password" id="regPassword" class="w-full border rounded p-2 mb-3" required>
+        <label class="block mb-2">Role</label>
+        <select id="regRole" class="w-full border rounded p-2 mb-3">
+          <option value="jobseeker">Jobseeker</option>
+          <option value="employer">Employer</option>
+        </select>
+        <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Register</button>
+      </form>
+      <p class="text-center mt-3">Already have an account? <span class="text-blue-700 cursor-pointer" onclick="showLogin()">Login here</span></p>
+    </div>
+    <button onclick="closeLoginModal()" class="absolute top-2 right-2 text-red-600 font-bold">X</button>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer class="bg-blue-800 text-white py-4 text-center">
+  <p>&copy; 2025 Vizianagaram Jobs Hub | Community Project</p>
+</footer>
+
+<!-- Scripts -->
+<script>
+const loginBtn = document.getElementById('loginBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+const loginModal = document.getElementById('loginModal');
+const loginForm = document.getElementById('loginForm');
+const registerForm = document.getElementById('registerForm');
+const loginSection = document.getElementById('loginSection');
+const registerSection = document.getElementById('registerSection');
+const applyModal = document.getElementById('applyModal');
+const applyForm = document.getElementById('applyForm');
+const applyBtns = document.querySelectorAll('.applyBtn');
+const jobForm = document.getElementById('jobForm');
+const loginNotice = document.getElementById('loginNotice');
+
+let currentUserRole = null;
+
+// Show login modal
+loginBtn.addEventListener('click', ()=> loginModal.classList.remove('hidden') );
+function closeLoginModal() { loginModal.classList.add('hidden'); }
+
+// Switch sections
+function showRegister(){
+  loginSection.classList.add('hidden');
+  registerSection.classList.remove('hidden');
+}
+function showLogin(){
+  registerSection.classList.add('hidden');
+  loginSection.classList.remove('hidden');
+}
+
+// Login form submit
+loginForm.addEventListener('submit', e => {
+  e.preventDefault();
+  const role = document.getElementById('loginRole').value;
+  currentUserRole = role;
+  loginBtn.style.display='none';
+  logoutBtn.style.display='inline-block';
+  loginNotice.style.display = role === 'employer' ? 'none' : 'block';
+  if(role==='employer') jobForm.classList.remove('hidden');
+  closeLoginModal();
+  alert(Logged in as ${role});
+});
+
+// Register form submit
+registerForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  alert('Registration successful! Please login.');
+  showLogin();
+});
+
+// Logout
+logoutBtn.addEventListener('click', ()=>{
+  currentUserRole = null;
+  loginBtn.style.display='inline-block';
+  logoutBtn.style.display='none';
+  jobForm.classList.add('hidden');
+  loginNotice.style.display='block';
+});
+
+// Apply buttons open modal
+applyBtns.forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    if(!currentUserRole){
+      alert('Please login as Jobseeker to apply.');
+      loginModal.classList.remove('hidden');
+      return;
+    }
+    if(currentUserRole !== 'jobseeker'){
+      alert('Employers cannot apply for jobs.');
+      return;
+    }
+    applyModal.classList.remove('hidden');
+  });
+});
+
+// Close apply modal
+function closeApplyModal(){ applyModal.classList.add('hidden'); }
+
+// Apply form submit
+applyForm.addEventListener('submit', e=>{
+  e.preventDefault();
+  alert('Application submitted successfully!');
+  closeApplyModal();
+});
+
+// Job filter & search
+const jobFilter = document.getElementById('jobFilter');
+const searchInput = document.getElementById('searchInput');
+const jobCards = document.querySelectorAll('.job-card');
+
+function filterJobs() {
+  const filterValue = jobFilter.value.toLowerCase();
+  const searchValue = searchInput.value.toLowerCase();
+  jobCards.forEach(card=>{
+    const categories = card.getAttribute('data-category');
+    const textContent = card.innerText.toLowerCase();
+    const matchesCategory = filterValue === 'all' || categories.includes(filterValue);
+    const matchesSearch = textContent.includes(searchValue);
+    card.style.display = (matchesCategory && matchesSearch) ? 'block' : 'none';
+  });
+}
+jobFilter.addEventListener('change', filterJobs);
+searchInput.addEventListener('input', filterJobs);
+</script>
+</body>
+</html>
